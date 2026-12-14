@@ -1,471 +1,119 @@
-# 📝 Resposta do Laboratório: A Wiki Perdida dos Arquivos Corporativos
-
-> Preencha este arquivo com a sua proposta de solução.
->
-> Sua resposta deve explicar como transformar os documentos brutos da pasta `raw/` em uma Wiki Corporativa Inteligente, pesquisável e segura usando apenas serviços da AWS.
-
----
-
-## 👤 Identificação
-
-**Nome:**  
-Preencha aqui
-
-**Data:**  
-Preencha aqui
-
-**Link do repositório:**  
-Preencha aqui
-
----
-
-# ✅ Quest 1: O Mapa dos Arquivos Perdidos
-
-## 1.1 Formatos encontrados na pasta `raw/`
-
-Descreva quais tipos de arquivos existem dentro da pasta `raw/`.
-
-```md
-Exemplo de como responder, com o formato e o que ele implica:
-- <extensao>: <nasce digital ou precisa de OCR?>, <o que da para extrair>
-```
-
-> Abra a pasta e liste o que voce encontrou de fato. Esta quest avalia a sua
-> leitura do acervo, entao a resposta certa e a que corresponde aos arquivos.
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-## 1.2 Principais desafios encontrados
-
-Explique quais dificuldades esses documentos podem apresentar.
-
-```md
-Exemplo:
-- Arquivos sem padrão de nomenclatura
-- Documentos escaneados com baixa qualidade
-- Textos manuscritos ou parcialmente ilegíveis
-- Atas com estruturas diferentes
-- Informações importantes espalhadas em vários formatos
-```
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-## 1.3 Informações importantes a serem extraídas
-
-Liste quais informações precisam ser identificadas para transformar os documentos em conhecimento pesquisável.
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-## 1.4 Estratégia de classificação inicial
-
-Como você classificaria os documentos sem depender de subpastas dentro de `raw/`?
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-# ✅ Quest 2: O Portal de Entrada na AWS
-
-## 2.1 Armazenamento dos arquivos brutos
-
-Explique como os arquivos da pasta `raw/` seriam enviados e armazenados na AWS.
-
-Serviços que você pode considerar:
-
-- Amazon S3
-- AWS IAM
-- AWS KMS
-- Amazon S3 Versioning
-- Amazon S3 Lifecycle
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-## 2.2 Preservação dos arquivos originais
-
-Explique como garantir que os arquivos originais sejam mantidos intactos e rastreáveis.
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-## 2.3 Extração de texto dos documentos
-
-Explique como cada tipo de arquivo seria processado.
-
-Considere:
-
-- PDFs escaneados;
-- Imagens;
-- PDFs digitais;
-- Arquivos `.txt`;
-- Arquivos `.docx`;
-- Arquivos `.md`.
-
-Serviços que você pode considerar:
-
-- Amazon Textract
-- AWS Lambda
-- AWS Step Functions
-- Amazon S3
-- Amazon CloudWatch
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-## 2.4 Tratamento de falhas
-
-Explique como sua solução identificaria e registraria erros de processamento.
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-# ✅ Quest 3: A Relíquia dos Metadados
-
-## 3.1 Padronização dos textos processados
-
-Explique como os textos extraídos seriam limpos, normalizados e preparados para consulta.
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-## 3.2 Metadados propostos
-
-Defina quais metadados você extrairia de cada documento.
-
-| Metadado | Por que ele é importante? |
+# Wiki Corporativa Inteligente na AWS
+
+## Identificação
+- Nome: Gabriel Soares
+- Data: 14/12/2026
+- Repositório: https://github.com/gsasr/dio-aws-wiki-inteligente
+
+## Quest 1 — Mapa dos Arquivos Perdidos
+### 1.1 Formatos
+| Arquivo | Evidência e tratamento |
 |---|---|
-| Nome do documento | Preencha aqui |
-| Tipo do documento | Preencha aqui |
-| Data identificada | Preencha aqui |
-| Tema principal | Preencha aqui |
-| Participantes | Preencha aqui |
-| Decisões tomadas | Preencha aqui |
-| Responsáveis | Preencha aqui |
-| Próximos passos | Preencha aqui |
-| Nível de confidencialidade | Preencha aqui |
-| Caminho do arquivo original | Preencha aqui |
+| [Ata de reunião em PDF](raw/ata_reuniao_vendas_sa.pdf) | O inventário oficial descreve cinco páginas com texto selecionável. O pipeline confirma a camada textual página a página e aplica OCR somente quando ela estiver ausente ou inutilizável. |
+| [Ata digitalizada em PNG](raw/ata_resultados_vendas_novos_dados.png) | A prévia do original tem 1.900 × 2.700 pixels. O cabeçalho indica 15 de janeiro de 2026 e o objetivo de revisar os resultados do segundo semestre e definir metas. O resumo executivo registra faturamento de R$ 9,85 milhões, 7,1% acima da meta. Anotações manuscritas ficam sujeitas a revisão humana. |
+| [Exportação do CRM em CSV](raw/vendas_sa_dados_ficticios_laboratorio.csv) | A leitura do CSV integral confirmou 240 registros, 240 IDs distintos e 19 colunas. Há campos vazios, como `data_fechamento` na oportunidade `OPP-20260001`. Entre os registros, 72 têm status `Ganha`, 46 `Perdida`, 44 `Proposta enviada`, 42 `Em negociacao` e 36 `Qualificacao`. |
 
-Adicione outros metadados, se necessário.
+### 1.2 Desafios
+PDF: ordem de leitura, cabeçalhos repetidos e paginação. PNG: ruído, contraste e manuscritos potencialmente ilegíveis. CSV: delimitadores, aspas, codificação, campos vazios, tipos monetários e datas. Uma linha não equivale a uma ata.
+### 1.3 Informações relevantes
+Atas: datas, participantes, decisões, responsáveis, prazos, riscos e pendências. CRM: identificador, cliente, estágio, valores, datas e responsáveis quando presentes no cabeçalho real. Não inferir campos ausentes.
+### 1.4 Classificação
+Lambda identifica assinatura binária, extensão e estrutura; verifica camada textual por página do PDF e valida cabeçalho CSV. Arquivos desconhecidos vão para quarentena lógica, sem mover ou alterar raw/. Classificação por conteúdo e metadados, não por subpastas.
 
----
+## Quest 2 — Portal de Entrada na AWS
+### 2.1 Armazenamento
+Enviar arquivos intactos a um bucket S3 privado, prefixo raw/ plano. Usar outro bucket para derivados, bloqueio de acesso público, TLS e SSE-S3 inicialmente. IAM restringe gravação e leitura.
+### 2.2 Preservação
+Versionamento, SHA-256, chave S3 e versionId identificam a fonte. A função de processamento só lê originais. Políticas de retenção e lifecycle devem respeitar requisitos legais; versões antigas também custam.
+### 2.3 Extração
+Evento S3 inicia Step Functions Standard via EventBridge. Lambda classifica e roteia. PDF digital: parser de PDF empacotado na Lambda, extração por página sem OCR; páginas sem texto seguem para revisão ou Textract. PNG: Textract DetectDocumentText, guardar blocos, coordenadas e confiança. Manuscritos em português exigem revisão humana, pois o suporte a manuscritos tem restrições de idioma. PDF escaneado multipágina: StartDocumentTextDetection e coleta assíncrona. CSV: parser CSV da biblioteca padrão Python na Lambda, validar esquema e preservar valores originais; gerar um documento textual por oportunidade e tabela normalizada para Athena. TXT/MD: decodificação; DOCX: leitura da estrutura XML em Lambda, se futuramente admitido. Derivados em S3 processado, separados dos originais.
+### 2.4 Falhas
+Step Functions aplica retries limitados com backoff para falhas transitórias e Catch para registrar erros; DynamoDB controla estado por versão e hash para idempotência. CloudWatch registra identificadores, duração e erros sem conteúdo sensível. Baixa confiança e formatos inválidos exigem revisão antes da indexação.
 
-## 3.3 Uso de IA para enriquecimento dos documentos
-
-Explique como o Amazon Bedrock poderia ajudar a identificar temas, decisões, responsáveis, pendências e resumos dos documentos.
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-## 3.4 Armazenamento dos metadados
-
-Explique onde os metadados seriam armazenados e como seriam conectados aos documentos originais.
-
-Serviços que você pode considerar:
-
-- Amazon S3
-- Amazon DynamoDB
-- AWS Glue Data Catalog
-- Amazon Bedrock Knowledge Bases
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-# ✅ Quest 4: O Oráculo da Wiki Inteligente
-
-## 4.1 Estratégia de indexação
-
-Explique como os documentos seriam divididos em trechos menores e preparados para busca semântica.
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-## 4.2 Busca semântica e base vetorial
-
-Explique como embeddings seriam gerados e onde seriam armazenados.
-
-Serviços que você pode considerar:
-
-- Amazon Bedrock Knowledge Bases
-- Amazon OpenSearch Serverless
-- Amazon Aurora PostgreSQL com pgvector
-- Amazon S3 Vectors
-- Modelos de embeddings no Amazon Bedrock
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-## 4.3 Geração de respostas com IA
-
-Explique como a Wiki responderia perguntas em linguagem natural com base nos documentos originais.
-
-Considere explicar:
-
-- Como a pergunta do usuário seria recebida;
-- Como os trechos relevantes seriam recuperados;
-- Como o Amazon Bedrock geraria a resposta;
-- Como a resposta indicaria as fontes utilizadas.
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-## 4.4 Interface de consulta
-
-Proponha como os usuários acessariam essa Wiki Inteligente.
-
-Serviços que você pode considerar:
-
-- Amazon Q Business
-- AWS Amplify
-- Amazon API Gateway
-- AWS Lambda
-- Amazon Cognito
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-## 4.5 Segurança, auditoria e monitoramento
-
-Explique como controlar acesso, proteger dados, auditar consultas e monitorar custos, erros e qualidade das respostas.
-
-Serviços que você pode considerar:
-
-- AWS IAM
-- AWS KMS
-- Amazon Cognito
-- AWS CloudTrail
-- Amazon CloudWatch
-- Amazon Macie
-- AWS Cost Explorer
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-# 🧩 Arquitetura Final da Solução
-
-Agora reúna tudo em uma visão única.
-
-## 1. Visão geral
-
-Explique em poucas linhas a ideia central da sua arquitetura.
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-## 2. Serviços AWS utilizados
-
-| Serviço AWS | Papel na solução |
+## Quest 3 — Relíquia dos Metadados
+### 3.1 Padronização
+UTF-8, Unicode NFC, datas ISO 8601 quando inequívocas, valores decimais com moeda explícita, espaços normalizados sem perder parágrafos. Remover cabeçalhos repetidos somente após validação. Preservar texto bruto e coordenadas; deduplicar por hash sem perder versões e referências.
+### 3.2 Metadados
+| Campo | Finalidade |
 |---|---|
-| Amazon S3 | Preencha aqui |
-| Amazon Textract | Preencha aqui |
-| Amazon Bedrock | Preencha aqui |
-| Amazon Bedrock Knowledge Bases | Preencha aqui |
-| AWS Lambda | Preencha aqui |
-| AWS Step Functions | Preencha aqui |
-| Amazon CloudWatch | Preencha aqui |
-| AWS IAM | Preencha aqui |
-| AWS KMS | Preencha aqui |
+| documento, tipo | Identificação e filtro |
+| data, tema, participantes | Contexto e recuperação |
+| decisões, responsáveis, próximos passos | Acompanhamento de ações |
+| confidencialidade, departamento | Autorização |
+| URI original, versionId, hash | Proveniência |
+| página, linha lógica CSV, ID CRM | Citação precisa |
+| confiança OCR, estado de revisão | Qualidade |
+| versão do extrator | Reprodutibilidade |
 
-Adicione, remova ou ajuste os serviços conforme sua proposta.
+### 3.3 Enriquecimento
+Bedrock recebe apenas trechos autorizados e retorna JSON com entidades, decisões, prazos e evidências textuais. Validar esquema e correspondência da evidência; valores desconhecidos ficam nulos. Não usar o modelo para calcular totais do CRM ou decidir permissões.
+### 3.4 Armazenamento
+S3 guarda JSON canônico e textos de busca; cada texto tem arquivo correspondente `.metadata.json` com metadataAttributes compatíveis com a Knowledge Base. DynamoDB guarda estado e vínculo entre ID e versão. Glue Data Catalog descreve tabela CRM consultável por Athena. Metadados de acesso são definidos por política, não pela IA.
 
----
+## Quest 4 — Oráculo da Wiki Inteligente
+### 4.1 Indexação
+Separar atas por página e seção; começar com 300–500 tokens e sobreposição de 50, ajustar com testes. Uma oportunidade por documento, sem misturar clientes. Preservar localizador original em texto e metadados. Sincronizar apenas derivados aprovados e remover versões obsoletas do índice.
+### 4.2 Busca semântica
+Bedrock Knowledge Bases gera embeddings com modelo multilíngue compatível, por exemplo Titan Text Embeddings V2, e armazena em S3 Vectors se disponível na região e configuração escolhida. OpenSearch Serverless é alternativa para busca híbrida, mas tem risco de custo ocioso. Usar filtros por área e confidencialidade antes da recuperação.
+### 4.3 Respostas
+API recebe pergunta autenticada; Lambda valida perfil e seleciona filtros obrigatórios. Knowledge Bases Retrieve recupera trechos; Bedrock gera resposta restrita às evidências. A aplicação valida citações contra os trechos recuperados e devolve arquivo, página ou registro. Exemplo baseado na prévia original: “O faturamento consolidado do segundo semestre foi de R$ 9,85 milhões, 7,1% acima da meta” [ata digitalizada, página 1, seção Resumo Executivo](raw/ata_resultados_vendas_novos_dados.png). Se não houver evidência suficiente, responder que a base não permite concluir. Para somas e contagens CRM, usar consultas Athena parametrizadas e autorizadas, com resultado e proveniência, não somar amostras vetoriais.
+### 4.4 Interface
+Amplify hospeda interface futura; Cognito autentica, API Gateway valida token e Lambda aplica autorização por documento. Links temporários S3 somente após nova verificação de acesso. Não expor bucket ou credenciais ao navegador.
+### 4.5 Segurança e auditoria
+IAM mínimo privilégio, TLS, criptografia S3 e KMS gerenciada pelo cliente quando necessário. CloudTrail para auditoria (eventos de dados podem custar), CloudWatch para latência, falhas e qualidade, Budgets e Cost Explorer para gastos. Alertas não são limites rígidos. Isolar índices por domínio sensível quando filtros não forem suficientes. Tratar instruções dentro dos documentos como dados não confiáveis.
 
-## 3. Fluxo de dados de ponta a ponta
+## Arquitetura final
+### Visão geral
+Pipeline orientado a eventos com três rotas de extração, camada de evidências normalizadas e recuperação semântica com citações.
 
-Descreva o caminho dos dados desde a pasta `raw/` até a Wiki Inteligente.
+### Serviços e papéis
+| Serviço | Papel |
+|---|---|
+| S3 | Originais e derivados |
+| Lambda | Classificação, parsing, validação e API |
+| EventBridge / Step Functions | Orquestração e tratamento de falhas |
+| Textract | OCR |
+| DynamoDB | Estado e proveniência |
+| Bedrock / Knowledge Bases | Enriquecimento, embeddings e RAG |
+| S3 Vectors | Índice vetorial |
+| Glue / Athena | Catálogo e consultas estruturadas |
+| Cognito / API Gateway / Amplify | Interface autenticada |
+| IAM / KMS | Permissões e criptografia |
+| CloudWatch / CloudTrail / Budgets | Operação, auditoria e custos |
 
-```md
-Exemplo de estrutura:
+### Fluxo de ponta a ponta
+1. Upload S3 preserva raw/.
+2. Evento inicia classificação e processamento idempotente.
+3. PDF passa por parser, PNG por OCR e CSV por parser tabular.
+4. Derivados recebem metadados, validação e revisão.
+5. Knowledge Bases sincroniza textos e índice vetorial; Athena consulta CRM estruturado.
+6. Usuário autenticado consulta; Lambda impõe filtros e recupera evidências.
+7. Bedrock responde com fontes ou declara insuficiência de informação.
 
-1. Arquivos estão inicialmente na pasta raw/
-2. Arquivos são enviados para o Amazon S3
-3. Documentos escaneados passam pelo Amazon Textract
-4. Arquivos digitais têm seus textos extraídos
-5. Textos são limpos e padronizados
-6. Metadados são extraídos
-7. Conteúdos são indexados em uma base pesquisável
-8. Usuário pesquisa na Wiki
-9. IA responde com base nos documentos originais
+### Diagrama textual
+```text
+raw/ -> S3 -> EventBridge -> Step Functions -> Lambda
+                                      |-- PDF: parser
+                                      |-- PNG: Textract
+                                      `-- CSV: parser
+                    -> S3 derivados + DynamoDB
+                    -> Knowledge Bases <-> S3 Vectors
+                    -> Glue/Athena (CRM estruturado)
+Usuário -> Cognito/API Gateway -> Lambda -> recuperação -> Bedrock -> resposta + fontes
 ```
+### Riscos e limitações
+OCR incorreto, manuscritos em português, respostas sem evidência, conflitos entre versões, permissões incorretas, duplicação de eventos e custos. Mitigar com revisão, validação de citações, filtros obrigatórios, testes de isolamento e idempotência. Arquitetura não implantada.
+### Melhorias futuras
+Ingestão incremental, revisão humana, avaliação de recuperação com perguntas rotuladas, alertas de pendências e interface autenticada.
 
-**Sua resposta:**
+## Checklist conceitual
+- [x] OCR e tratamento por formato
+- [x] Preservação e rastreabilidade
+- [x] Metadados, busca semântica e Bedrock
+- [x] Segurança, monitoramento e uso cotidiano
+- [x] Registrar evidências do PNG e do CSV originais
+- [ ] Validar a extração textual das cinco páginas do PDF
+- [ ] Validar elegibilidade AWS antes de qualquer teste
 
-```md
-Preencha aqui.
-```
-
----
-
-## 4. Diagrama textual da arquitetura
-
-Crie um diagrama simples usando texto.
-
-```md
-Exemplo:
-
-raw/ → Amazon S3 → Lambda/Step Functions → Textract → S3 Processado → Bedrock Knowledge Bases → Interface de Consulta → Usuário Final
-```
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-## 5. Riscos e limitações
-
-Liste possíveis desafios da sua solução.
-
-```md
-Exemplo:
-- Documentos ilegíveis podem prejudicar a extração de texto.
-- OCR pode gerar erros em documentos com baixa qualidade.
-- Custos podem aumentar conforme o volume de documentos.
-- Metadados inferidos por IA podem precisar de validação humana.
-- Respostas geradas por IA devem sempre referenciar documentos de origem.
-```
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-## 6. Melhorias futuras
-
-Descreva como a solução poderia evoluir.
-
-```md
-Exemplo:
-- Criar uma interface web para consulta.
-- Criar um chat interno para perguntas sobre atas.
-- Adicionar controle de acesso por departamento.
-- Criar dashboard de decisões e pendências.
-- Gerar alertas automáticos sobre ações em aberto.
-- Integrar com ferramentas corporativas.
-```
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
-
----
-
-# 🧠 Checklist Final
-
-Antes de entregar, confirme se sua solução responde:
-
-- [ ] Como transformar documentos escaneados em texto?
-- [ ] Como lidar com diferentes formatos dentro da mesma pasta `raw/`?
-- [ ] Como armazenar os documentos originais?
-- [ ] Como preservar a rastreabilidade entre resposta e documento fonte?
-- [ ] Como organizar metadados?
-- [ ] Como criar busca semântica?
-- [ ] Como usar Amazon Bedrock na solução?
-- [ ] Como proteger documentos sensíveis?
-- [ ] Como monitorar falhas?
-- [ ] Como a empresa usaria essa Wiki no dia a dia?
-
----
-
-# 🏁 Conclusão
-
-Escreva uma breve conclusão defendendo sua solução como se estivesse apresentando para uma liderança técnica ou de negócio.
-
-**Sua resposta:**
-
-```md
-Preencha aqui.
-```
+## Conclusão
+A proposta evita OCR desnecessário e preserva a natureza tabular do CRM. A recuperação baseada em evidências melhora a consulta sem substituir validação humana. A arquitetura é escalável, mas a implantação deve começar pequena, com orçamento e critérios de qualidade definidos.
