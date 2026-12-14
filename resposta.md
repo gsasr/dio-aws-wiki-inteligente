@@ -9,7 +9,7 @@
 ### 1.1 Formatos
 | Arquivo | Evidência e tratamento |
 |---|---|
-| [Ata de reunião em PDF](raw/ata_reuniao_vendas_sa.pdf) | O inventário oficial descreve cinco páginas com texto selecionável. O pipeline confirma a camada textual página a página e aplica OCR somente quando ela estiver ausente ou inutilizável. |
+| [Ata de reunião em PDF](raw/ata_reuniao_vendas_sa.pdf) | O inventário oficial descreve cinco páginas com texto selecionável. A prévia do PDF confirmou, na tabela de decisões, a revisão semanal do pipeline às segundas-feiras (D-001), a sinalização de oportunidades com sete dias sem atividade (D-002) e a execução da campanha Rota 120 no terceiro trimestre (D-004). O pipeline deve confirmar a camada textual página a página e aplicar OCR somente quando ela estiver ausente ou inutilizável. |
 | [Ata digitalizada em PNG](raw/ata_resultados_vendas_novos_dados.png) | A prévia do original tem 1.900 × 2.700 pixels. O cabeçalho indica 15 de janeiro de 2026 e o objetivo de revisar os resultados do segundo semestre e definir metas. O resumo executivo registra faturamento de R$ 9,85 milhões, 7,1% acima da meta. Anotações manuscritas ficam sujeitas a revisão humana. |
 | [Exportação do CRM em CSV](raw/vendas_sa_dados_ficticios_laboratorio.csv) | A leitura do CSV integral confirmou 240 registros, 240 IDs distintos e 19 colunas. Há campos vazios, como `data_fechamento` na oportunidade `OPP-20260001`. Entre os registros, 72 têm status `Ganha`, 46 `Perdida`, 44 `Proposta enviada`, 42 `Em negociacao` e 36 `Qualificacao`. |
 
@@ -111,7 +111,7 @@ Ingestão incremental, revisão humana, avaliação de recuperação com pergunt
 - [x] Preservação e rastreabilidade
 - [x] Metadados, busca semântica e Bedrock
 - [x] Segurança, monitoramento e uso cotidiano
-- [x] Registrar evidências do PNG e do CSV originais
+- [x] Registrar evidências do PDF, do PNG e do CSV originais
 - [ ] Validar a extração textual das cinco páginas do PDF
 - [ ] Validar elegibilidade AWS antes de qualquer teste
 
