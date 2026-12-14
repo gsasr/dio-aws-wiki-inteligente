@@ -1,0 +1,14 @@
+{
+  "exemplo_ilustrativo": true,
+  "documento": "ata_reuniao_vendas_sa.pdf",
+  "tipo": "ata",
+  "pagina": 1,
+  "data": null,
+  "decisoes": [],
+  "responsaveis": [],
+  "confidencialidade": "interno",
+  "uri_original": "s3://bucket-exemplo/raw/ata_reuniao_vendas_sa.pdf",
+  "version_id": null,
+  "sha256": null,
+  "estado_revisao": "pendente"
+}
